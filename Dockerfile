@@ -17,4 +17,8 @@ RUN set -eux; \
 # 日本語向けの既定値を常に読み込ませる。
 # 利用者は --pdf-engine も -V CJKmainfont も渡さなくてよい。
 COPY ja.yaml /usr/local/share/pandoc/defaults/ja.yaml
+# root のままにする。README の GitHub Actions (container:) と、-u を付けない docker run で /data に書けるように
+# (手元の uid で動かすときは -u を付ける。README)
+# trivy:ignore:DS-0002
+USER root
 ENTRYPOINT ["/usr/local/bin/pandoc", "--defaults=ja"]
