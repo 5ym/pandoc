@@ -8,6 +8,7 @@ on:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
+permissions: {}
 jobs:
   register:
     runs-on: ubuntu-latest
